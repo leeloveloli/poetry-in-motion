@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f6f1">
+<title>走进古诗里 · 小学古诗词互动课堂</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="#titles" class="brand"><span>诗</span>走进古诗里</a>
+<nav><a href="https://github.com/leeloveloli/poetry-in-motion/blob/main/创作提示词.md">创作提示词</a><a href="https://github.com/leeloveloli/poetry-in-motion/blob/main/CONTRIBUTING.md">参与共建 ↗</a></nav></header>
+<main>
+<aside>
+<div class="tabs"><a href="#titles">按诗名</a><a href="#books">按教材</a><a href="#open">待创作</a></div>
+<div id="filters" hidden>
+<select id="version" aria-label="选择教材版本"></select>
+<select id="term" aria-label="选择分册"></select>
+</div>
+<input type="search" id="query" aria-label="搜索诗名、诗人或诗句" placeholder="搜索诗名、诗人或诗句">
+<div id="count" role="status"></div>
+<div id="results" aria-label="诗词目录"></div>
+</aside>
+<article id="reader" tabindex="-1">
+<a id="cover"><img src="snow.png" width="1920" height="1200" alt="走进芙蓉山的风雪夜"></a>
+<div id="actions"></div>
+<div class="paper"><h1 id="title"></h1>
+<div id="author"></div>
+<p id="note"></p>
+<div id="verse"></div>
+<div id="shelf"></div>
+<footer><a id="folder">查看诗名文件夹 ↗</a><a href="https://github.com/leeloveloli/poetry-in-motion">GitHub 项目 ↗</a><a href="LICENSE">MIT 许可</a></footer>
+</div>
+</article>
+</main>
+<script id="data" type="application/json"><!--POEMS--></script>
+<script src="library.js"></script>
+</body>
+</html>

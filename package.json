@@ -1,0 +1,12 @@
+{
+  "name": "poetry-in-motion",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc && node tools/build.mjs",
+    "check": "tsc --noEmit && node --test tools/*.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}
