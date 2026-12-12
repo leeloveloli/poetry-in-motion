@@ -60,7 +60,11 @@ function refresh() {
   const list = mode === 'books' ? order.titles.map(n=>poemsByName.get(n)!) : poems
   const clean = (s: string) => s.replace(/[\p{P}\s]/gu,'')
   const needle = clean(query.value)
-  matches = list.filter(p => (mode !== 'open'||!p.works.length) && clean(p.name+p.byline+p.verse).includes(needle))
+  matches = list.filter(p => {
+    if (mode === 'open' && p.works.length) return false
+    if (mode === 'done' && !p.works.length) return false
+    return clean(p.name+p.byline+p.verse).includes(needle)
+  })
   get('count').textContent = matches.length ? matches.length+' 首 · '+(mode==='books'?'按目录顺序':'按拼音顺序') : '没有找到，试试诗人或诗句。'
   resultList.replaceChildren()
   resultList.scrollTop = 0
@@ -98,7 +102,7 @@ function loadTerms() {
 
 function route() {
   const [key,name,edition,volume] = location.hash.slice(1).split('/')
-  const next = key==='books'||key==='open' ? key : 'titles'
+  const next = ['books','open','done'].includes(key) ? key : 'titles'
   let changed = false
   const position = next==='books' && (name || volume) && bookPosition(books, name, edition, volume)
   if (position && (position.bookIndex!==version.selectedIndex || position.termIndex!==term.selectedIndex)) {

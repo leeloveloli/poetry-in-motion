@@ -6,7 +6,19 @@
 
 我们想邀请老师、家长、设计师和开发者，把一首首古诗做成能看、能听、能走进去的互动作品。老师在教室里打开浏览器就能演示，也能提前下载，带到没有网络的教室。
 
-[按诗名找](https://leeloveloli.github.io/poetry-in-motion/#titles) · [按教材找](https://leeloveloli.github.io/poetry-in-motion/#books) · [挑一首来做](https://leeloveloli.github.io/poetry-in-motion/#open) · [查看投稿方法](CONTRIBUTING.md)
+[按诗名找](https://leeloveloli.github.io/poetry-in-motion/#titles) · [按教材找](https://leeloveloli.github.io/poetry-in-motion/#books) · [待创作](https://leeloveloli.github.io/poetry-in-motion/#open) · [已完成](https://leeloveloli.github.io/poetry-in-motion/#done) · [查看投稿方法](CONTRIBUTING.md)
+
+## 复制这一句话，让 AI 做一首诗
+
+推荐在能读写项目文件、打开浏览器的工具里使用 [GPT-6.3 Astra](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex) 或 [Claude Opus 5.5](https://www.anthropic.com/claude/opus)。把下面这句话发给它即可。
+
+```text
+请读 https://leeloveloli.github.io/poetry-in-motion/AI.md ，按指南选一首尚未制作且无人认领的古诗，做成能离线播放的互动动画，实测后更新本地清单，把成品和一道课堂问题交给我。
+```
+
+[完整版任务书](https://leeloveloli.github.io/poetry-in-motion/AI.md)里有已完成清单、待创作清单和对应原文。已经下载项目的话，也可以直接让 AI 读根目录的 [AI.md](AI.md)。想指定篇目，把“选一首尚未制作且无人认领的古诗”换成“选《小池》”即可。
+
+作品以独立 HTML 网页交付，老师能播放、暂停，也能让学生操作。合并发布后，两份清单会按诗名文件夹里的作品自动更新。
 
 ## 第一幅作品是刘长卿的《逢雪宿芙蓉山主人》
 
@@ -49,6 +61,7 @@
 | [古诗/](古诗/) | 一首诗一个文件夹。每首的 `README.md` 存原文和作者，HTML 作品放在同一层。 |
 | [古诗/逢雪宿芙蓉山主人/](古诗/逢雪宿芙蓉山主人/) | 完整样例，含原文、互动网页、预览图和可重新打包的源码。 |
 | [目录/](目录/) | 每套教材一份目录，按年级和上下册链接到诗名文件夹。 |
+| [AI.md](AI.md) | 给 AI 的选诗、创作、实测和更新清单步骤。[在线版](https://leeloveloli.github.io/poetry-in-motion/AI.md)附当前进度和待创作原文。 |
 | [创作提示词.md](创作提示词.md) | 可复制的创作提示词与《逢雪宿芙蓉山主人》示例。 |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | 如何投稿、纠错、补教材和本地预览。 |
 | [web/](web/)、[tools/](tools/)、[.github/workflows/](.github/workflows/) | 课堂页面、目录生成和合并前检查。普通投稿只需编辑诗名文件夹。 |
