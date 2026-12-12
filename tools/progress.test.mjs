@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdtempSync, mkdirSync, writeFileSync, readFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
+import {classroomPage} from './page.mjs';
 import {catalog} from './catalog.mjs';
 import {renderProgress, writeGuide} from './progress.mjs';
 
@@ -43,5 +44,15 @@ test('在线任务书给每首诗分配唯一状态并附上全部待创作原�
     assert.equal(completed.includes(title),poem.works.length>0,poem.name);
     assert.equal(open.includes(title),!poem.works.length,poem.name);
     if (!poem.works.length) assert.ok(originals.includes(poem.verse.replaceAll('\n','  \n')),poem.name);
+  }
+});
+
+test('回访时课堂清单加载本次发布的脚本和样式，离线预览保留本地路径',()=>{
+  const data=catalog('.');
+  const online=classroomPage(data,'next');
+  const local=classroomPage(data);
+  for (const file of ['library.js','style.css']) {
+    assert.ok(online.includes('"'+file+'?v=next"'),file+' 需要随本次发布刷新');
+    assert.ok(local.includes('"'+file+'"'));
   }
 });

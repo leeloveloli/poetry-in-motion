@@ -1,13 +1,12 @@
-import {copyFileSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
+import {copyFileSync, mkdirSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {catalog} from './catalog.mjs';
+import {classroomPage} from './page.mjs';
 import {writeGuide} from './progress.mjs';
 
 const data = catalog('.');
 const output = '_site';
-const index = readFileSync('web/index.html','utf8');
-const json = JSON.stringify(data).replaceAll('<','\\u003c');
-writeFileSync(join(output,'index.html'),index.replace('<!--POEMS-->', () => json));
+writeFileSync(join(output,'index.html'),classroomPage(data, process.env.GITHUB_SHA));
 copyFileSync('web/style.css',join(output,'style.css'));
 copyFileSync('LICENSE',join(output,'LICENSE'));
 copyFileSync('古诗/逢雪宿芙蓉山主人/预览.png',join(output,'snow.png'));
