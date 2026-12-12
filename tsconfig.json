@@ -7,10 +7,12 @@
       "DOM",
       "DOM.Iterable"
     ],
-    "outDir": "_site",
+    "module": "none",
+    "outFile": "_site/library.js",
     "noEmitOnError": true
   },
-  "include": [
-    "web/*.ts"
+  "files": [
+    "web/links.ts",
+    "web/library.ts"
   ]
 }

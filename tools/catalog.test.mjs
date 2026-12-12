@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtempSync, mkdirSync, writeFileSync} from 'node:fs';
+import {mkdtempSync, mkdirSync, writeFileSync, readFileSync} from 'node:fs';
+import {stripTypeScriptTypes} from 'node:module';
+import {runInNewContext} from 'node:vm';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {catalog,parsePoem,parseBook} from './catalog.mjs';
@@ -40,4 +42,22 @@ test('课标目录保留全部 75 篇，教材版次和诗名均可独立检索'
   assert.ok(old.find(t=>t.label==='六年级下册').titles.includes('江上渔者'));
   assert.ok(byTitle('统编修订版').find(t=>t.label==='二年级下册').titles.includes('江上渔者'));
   assert.ok(poems.find(p=>p.name==='逢雪宿芙蓉山主人').works.includes('逢雪宿芙蓉山主人.html'));
+  const sample=readFileSync('古诗/逢雪宿芙蓉山主人/逢雪宿芙蓉山主人.html','utf8');
+  assert.ok(sample.includes(readFileSync('LICENSE','utf8').trim()) && sample.includes('three.js authors'), '请在示例源码目录重新打包，保留项目和 Three.js 许可');
+});
+
+test('分享保留选定分册，旧链接按诗名定位',()=>{
+  const source=stripTypeScriptTypes(readFileSync('web/links.ts','utf8'));
+  const {shareLink, bookPosition}=runInNewContext(source+'\n;({shareLink, bookPosition})');
+  const {books}=catalog('.');
+  const open=hash=>{
+    const [,name,edition,volume]=hash.split('/');
+    const {bookIndex,termIndex}=bookPosition(books,name,edition,volume);
+    return [books[bookIndex].title,books[bookIndex].terms[termIndex].label,decodeURIComponent(name)];
+  };
+  const before='统编版', revised='统编修订版';
+  const poem='江上渔者';
+  assert.deepEqual(open(shareLink('books',poem,revised,'二年级下册')),[revised,'二年级下册',poem]);
+  assert.deepEqual(open(shareLink('books','',before,'五年级上册')),[before,'五年级上册','']);
+  assert.deepEqual(open('#books/'+encodeURIComponent(poem)),[before,'六年级下册',poem]);
 });

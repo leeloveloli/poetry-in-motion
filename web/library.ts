@@ -1,5 +1,4 @@
 type Poem = {name: string; byline: string; verse: string; note: string; works: string[]}
-type Book = {title: string; terms: {label: string; titles: string[]}[]}
 const get = (id: string) => document.getElementById(id)!
 const {poems, books}: {poems: Poem[]; books: Book[]} = JSON.parse(get('data').textContent!)
 const poemsByName = new Map(poems.map(p => [p.name, p]))
@@ -51,6 +50,10 @@ function readPoem(poem: Poem) {
   document.title = selected+' · 走进古诗里'
 }
 
+function linkTo(name = '') {
+  return shareLink(mode, name, version.value, term.value)
+}
+
 function refresh() {
   const book = books[version.selectedIndex]
   const order = book.terms[term.selectedIndex]
@@ -62,7 +65,7 @@ function refresh() {
   resultList.replaceChildren()
   resultList.scrollTop = 0
   for (const entry of matches) {
-    const row = archiveLink('', '#'+mode+'/'+encodeURIComponent(entry.name))
+    const row = archiveLink('', linkTo(entry.name))
     row.dataset.name = entry.name
     const title = document.createElement('strong')
     title.textContent = entry.name
@@ -94,9 +97,17 @@ function loadTerms() {
 }
 
 function route() {
-  const [key,name] = location.hash.slice(1).split('/')
+  const [key,name,edition,volume] = location.hash.slice(1).split('/')
   const next = key==='books'||key==='open' ? key : 'titles'
-  if (mode!==next || !name) {
+  let changed = false
+  const position = next==='books' && (name || volume) && bookPosition(books, name, edition, volume)
+  if (position && (position.bookIndex!==version.selectedIndex || position.termIndex!==term.selectedIndex)) {
+    version.selectedIndex=position.bookIndex
+    loadTerms()
+    term.selectedIndex=position.termIndex
+    changed=true
+  }
+  if (mode!==next || !name || changed) {
     mode=next
     query.value=''
     get('filters').hidden = mode!=='books'
@@ -110,14 +121,6 @@ function route() {
   if (name) {
     const poem=poems.find(p=>encodeURIComponent(p.name)===name)
     if (poem && !matches.includes(poem)) {
-      if(mode==='books') {
-        const idx=books.findIndex(b=>b.terms.some(t=>t.titles.includes(poem.name)))
-        if(idx>=0) {
-          version.selectedIndex=idx
-          loadTerms()
-          term.selectedIndex=books[idx].terms.findIndex(t=>t.titles.includes(poem.name))
-        }
-      }
       query.value=''
       refresh()
     }
@@ -126,16 +129,19 @@ function route() {
 }
 
 for (const book of books) version.add(new Option(book.title))
-version.value='统编版'
+version.value=defaultEdition
 loadTerms()
 function changeBook(){
   selected=''
   query.value=''
-  history.replaceState(null,'','#books')
+  history.replaceState(null,'',linkTo())
   refresh()
 }
 version.onchange=()=>{loadTerms();changeBook()}
 term.onchange=changeBook
-query.oninput=refresh
+query.oninput=()=>{
+  refresh()
+  history.replaceState(null,'',linkTo(matches.length ? selected : ''))
+}
 window.onhashchange=route
 route()
