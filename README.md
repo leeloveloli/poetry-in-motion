@@ -72,3 +72,5 @@
 欢迎教学、复制、修改、再发布和商用，请保留版权与 MIT 许可声明。古诗词原作保留原有署名。作品中使用的第三方库和素材遵循各自许可，首幅作品已内嵌 Three.js 的许可声明。
 
 目录组织参考了 [ChinaTextbook](https://github.com/TapXWorld/ChinaTextbook) 按学段和分册查找的做法。我们把课本顺序和诗文分开存放，让不同课本的读者能共享同一份作品。
+
+[社区友链 · LINUX DO](https://linux.do/)
